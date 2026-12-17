@@ -611,7 +611,7 @@ const QUESTIONS = [
     options: [
       { text: "\"네가 골라줘\" 하고 상대에게 결정권을 넘긴다", type: "mask" },
       { text: "이미 먹을 걸 정해두고 1초 만에 딱 시킨다", type: "lead" },
-      { text: "\"아무거나 괜찮아\" 하고 상대 입맛에 맞춘다", type: "mask" },
+      { text: "\"아무거나 괜찮아\" 하고 상대 입맛에 맞춘다", type: "touch" },
       { text: "메뉴판을 한참 보며 분위기·비주얼까지 따진다", type: "mood" }
     ]
   },
@@ -675,10 +675,10 @@ const QUESTIONS = [
     title: "솔직히 그 여자랑 있을 때 제일 아쉽게 느껴지는 순간은?",
     hint: "내 문제가 아니라, 이 여자 성향 때문에 유독 막히는 지점을 고르세요.",
     options: [
-      { text: "시작 전 분위기 잡고 몸을 풀게 만드는 과정", key: "foreplay" },
-      { text: "한창 올라올 때 호흡·속도 리듬 맞추는 타이밍", key: "rhythm" },
-      { text: "진짜 느끼고 있는 건지 속마음 감이 안 올 때", key: "reaction" },
-      { text: "끝난 뒤 여운이나 다음 날까지 이어지는 여운", key: "after" }
+      { text: "시작 전 분위기 잡고 몸을 풀게 만드는 과정", key: "foreplay", type: "mood" },
+      { text: "한창 올라올 때 호흡·속도 리듬 맞추는 타이밍", key: "rhythm", type: "burst" },
+      { text: "진짜 느끼고 있는 건지 속마음 감이 안 올 때", key: "reaction", type: "mask" },
+      { text: "끝난 뒤 여운이나 다음 날까지 이어지는 여운", key: "after", type: "tease" }
     ]
   },
   {
@@ -686,10 +686,10 @@ const QUESTIONS = [
     title: "오늘 밤, 그 여자 입에서 꼭 듣고 싶은 한 마디는?",
     hint: "목표에 따라 오늘 바로 써야 할 챕터 순서가 달라집니다.",
     options: [
-      { text: "\"오늘 진짜 미쳤어, 어떻게 이렇게 잘 알아?\"", key: "crazy" },
-      { text: "\"오빠 아니면 이제 다른 남자는 재미없어\"", key: "only" },
-      { text: "\"잠깐만, 한 번만 더 하자\"", key: "again" },
-      { text: "\"아까 그게 자꾸 생각나서 일에 집중 안 돼\"", key: "miss" }
+      { text: "\"오늘 진짜 미쳤어, 어떻게 이렇게 잘 알아?\"", key: "crazy", type: "lead" },
+      { text: "\"오빠 아니면 이제 다른 남자는 재미없어\"", key: "only", type: "touch" },
+      { text: "\"잠깐만, 한 번만 더 하자\"", key: "again", type: "burst" },
+      { text: "\"아까 그게 자꾸 생각나서 일에 집중 안 돼\"", key: "miss", type: "tease" }
     ]
   },
   {
@@ -739,6 +739,18 @@ const TYPES = {
     fact: "삽입 자체보다 손끝 압력과 온도 변화에 배로 반응하는 타입이에요. 시작 전 '이 3곳'만 정해진 순서대로 짚어도 이미 몸이 먼저 풀려서 알아서 따라옵니다.",
     quote: "실제 여성 응답: \"삽입보다 손이랑 입으로 천천히 풀릴 때 이미 다 가버릴 것 같았어요.\"",
     priority: 4
+  },
+  burst: {
+    name: "리듬·완급 폭발형",
+    fact: "처음부터 끝까지 똑같은 속도로 가면 금방 무뎌지는 타입이에요. 한창 올라올 때 속도를 '뚝' 끊었다가 다시 올리는 2박자 완급만 맞춰도 다리 힘이 풀립니다.",
+    quote: "실제 여성 응답: \"빠르기만 한 건 금방 익숙해지는데, 멈췄다가 다시 치고 들어올 때 진짜 못 참겠어요.\"",
+    priority: 3
+  },
+  tease: {
+    name: "여운·감정 중독형",
+    fact: "본게임 자체보다 끝나기 직전과 직후 5분 처리에 다음 날 연락 온도가 갈리는 타입이에요. 관계 후 '이 한 가지'만 챙겨도 다음 날 먼저 보고 싶다고 매달립니다.",
+    quote: "실제 여성 응답: \"끝나고 바로 등 돌리지 않고 안아주던 그 5분 때문에 다음 날 하루 종일 생각났어요.\"",
+    priority: 5
   }
 };
 
@@ -906,12 +918,23 @@ function finishQuiz() {
 }
 
 function getDominantType() {
-  const score = { mask: 0, mood: 0, lead: 0, touch: 0 };
+  const score = { mask: 0, mood: 0, lead: 0, touch: 0, burst: 0, tease: 0 };
   for (let i = 0; i < 6; i++) {
     const opt = QUESTIONS[i].options[answers[i] ?? 0];
-    if (opt && opt.type) score[opt.type]++;
+    if (opt && opt.type) score[opt.type] += 1;
   }
-  return Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+  const q7 = QUESTIONS[6].options[answers[6] ?? 0];
+  const q8 = QUESTIONS[7].options[answers[7] ?? 0];
+  if (q7 && q7.type) score[q7.type] += 1.6;
+  if (q8 && q8.type) score[q8.type] += 1.6;
+
+  const maxScore = Math.max(...Object.values(score));
+  const tied = Object.keys(score).filter(k => score[k] === maxScore);
+  if (tied.length === 1) return tied[0];
+  if (q8 && tied.includes(q8.type)) return q8.type;
+  if (q7 && tied.includes(q7.type)) return q7.type;
+  const seed = answers.reduce((acc, v, idx) => acc + (v ?? 0) * (idx + 1), 0);
+  return tied[seed % tied.length];
 }
 
 function buildResult() {
