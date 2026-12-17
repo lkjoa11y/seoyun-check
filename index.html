@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>여자가 몰래 푸는 남자 90%는 모르는 여자 침대 공략법</title>
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111114;
+    --card: #18181b;
+    --border: #27272a;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --dim: #71717a;
+    --accent: #e11d48;
+    --accent-soft: #fb7185;
+    --accent-bg: rgba(225, 29, 72, 0.14);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 440px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    padding: 20px 18px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    animation: fadeUp 0.25s ease-out;
+  }
+  .screen.active {
+    display: flex;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Intro */
+  .badge {
+    align-self: flex-start;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero-title span {
+    color: var(--accent-soft);
+  }
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 6px 18px;
+    margin-bottom: 22px;
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .stat-row + .stat-row {
+    border-top: 1px solid var(--border);
+  }
+  .stat-row strong {
+    color: #fff;
+    font-weight: 700;
+  }
+  .hook-strip {
+    background: var(--accent-bg);
+    border: 1px solid rgba(225, 29, 72, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #ffe4e6;
+    margin-bottom: 24px;
+  }
+  .btn-main {
+    margin-top: auto;
+    width: 100%;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(225, 29, 72, 0.35);
+    transition: transform 0.12s ease;
+  }
+  .btn-main:active {
+    transform: scale(0.98);
+  }
+  .foot-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 12px;
+  }
+
+  /* Quiz */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .btn-back {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+  .step-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-soft);
+  }
+  .progress {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    margin-bottom: 26px;
+  }
+  .prog-bar {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--border);
+    transition: background 0.2s ease;
+  }
+  .prog-bar.on {
+    background: var(--accent);
+  }
+  .q-phase {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-soft);
+    background: var(--accent-bg);
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .q-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .q-hint {
+    font-size: 13.5px;
+    color: var(--dim);
+    margin-bottom: 24px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 17px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #e4e4e7;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-btn.selected {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Loading */
+  .loading-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 10px;
+  }
+  .spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 22px;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .loading-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .loading-sub {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Result */
+  .res-eyebrow {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .res-type {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent-soft);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .panel-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-soft);
+    margin-bottom: 6px;
+  }
+  .panel-body {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #d4d4d8;
+    margin-bottom: 16px;
+    border-radius: 0 10px 10px 0;
+  }
+  .toc-card {
+    background: linear-gradient(180deg, #1b1116 0%, #141417 100%);
+    border: 1px solid rgba(225, 29, 72, 0.45);
+    border-radius: 18px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+  }
+  .toc-head {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .toc-head span {
+    color: var(--accent-soft);
+  }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #e4e4e7;
+    padding: 7px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .toc-item.highlight {
+    color: #fff;
+    font-weight: 600;
+  }
+  .toc-tag {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #27272a;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .toc-item.highlight .toc-tag {
+    background: var(--accent);
+    color: #fff;
+  }
+  .blur-word {
+    display: inline-block;
+    filter: blur(4.5px);
+    -webkit-filter: blur(4.5px);
+    user-select: none;
+    -webkit-user-select: none;
+    color: #fb7185;
+    padding: 0 3px;
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+  .review-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .review-row {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d4d4d8;
+  }
+  .review-row + .review-row {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .sub-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+  .btn-ghost {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--dim);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Timer & Slide to unlock */
+  .urgency-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(225, 29, 72, 0.16);
+    border: 1px solid rgba(225, 29, 72, 0.55);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .urgency-time {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fb7185;
+    font-variant-numeric: tabular-nums;
+  }
+  .slide-track {
+    position: relative;
+    width: 100%;
+    height: 62px;
+    background: #18181b;
+    border: 1px solid rgba(225, 29, 72, 0.55);
+    border-radius: 999px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 0 10px 28px rgba(225, 29, 72, 0.28);
+  }
+  .slide-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: linear-gradient(90deg, rgba(225, 29, 72, 0.25), rgba(225, 29, 72, 0.75));
+    pointer-events: none;
+  }
+  .slide-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 44px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+    pointer-events: none;
+    animation: shimmer 2.2s infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.95; }
+    50% { opacity: 0.55; }
+  }
+  .slide-thumb {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: grab;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.6);
+  }
+  .slide-thumb:active { cursor: grabbing; }
+
+  /* Modal / Data drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: #18181b;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+    max-height: 82dvh;
+    overflow-y: auto;
+  }
+  .modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .modal-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .data-list {
+    font-size: 13px;
+    color: #e4e4e7;
+    background: #111114;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .data-row {
+    padding: 6px 0;
+    border-bottom: 1px solid #27272a;
+  }
+  .data-row:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 1. 시작 화면 -->
+  <section id="s-intro" class="screen active">
+    <div class="badge">19 · 여자 직접 작성</div>
+    <div class="hero-sub">남자들의 카더라는 잊으세요</div>
+    <h1 class="hero-title">여자가 답답해서 몰래 푸는<br><span>‘여자 침대 공략법’</span></h1>
+    <p class="hero-desc">시미켄 영상에도 안 나오는<br>찐 공략법을 몰래 풀어드립니다.</p>
+
+    <div class="stat-card">
+      <div class="stat-row"><span>분석 기준</span><strong>여성 2,522명 실제 응답</strong></div>
+      <div class="stat-row"><span>소요 시간</span><strong>10문항 · 약 40초</strong></div>
+      <div class="stat-row"><span>확인 방식</span><strong>가입 없이 즉시 결과</strong></div>
+    </div>
+
+    <div class="hook-strip">
+      지금 만나는 여자친구 · 썸녀 · 아내를 떠올리며 눌러보세요.
+    </div>
+
+    <button class="btn-main" onclick="startQuiz()">바로 확인하기</button>
+  </section>
+
+  <!-- 2. 질문 화면 -->
+  <section id="s-quiz" class="screen">
+    <div class="top-bar">
+      <button class="btn-back" onclick="prevStep()">← 이전</button>
+      <div class="step-count" id="step-count">1 / 10</div>
+    </div>
+    <div class="progress" id="progress"></div>
+    <div class="q-phase" id="q-phase">일상 습관 스캔</div>
+    <h2 class="q-title" id="q-title"></h2>
+    <p class="q-hint" id="q-hint"></p>
+    <div class="options" id="options"></div>
+  </section>
+
+  <!-- 3. 로딩 화면 -->
+  <section id="s-loading" class="screen">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div class="loading-title">여성 2,522명 응답과 대조 중...</div>
+      <div class="loading-sub">고르신 일상 패턴과 고민을 묶어<br>가장 먼저 써야 할 공략법을 뽑고 있어요.</div>
+    </div>
+  </section>
+
+  <!-- 4. 결과 화면 (상세+후기+결제 직행) -->
+  <section id="s-result" class="screen">
+    <div class="res-eyebrow" id="res-meta"></div>
+    <div class="res-type" id="res-type"></div>
+
+    <div class="panel">
+      <div class="panel-label" id="res-worry-label"></div>
+      <div class="panel-body" id="res-fact"></div>
+    </div>
+
+    <div class="quote" id="res-quote"></div>
+
+    <div class="toc-card">
+      <div class="toc-head">상위 남자 3%만 아는, <span>밤에 여자 길들이는 법</span></div>
+      <div id="toc-list"></div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-head">먼저 열어본 구매자 실제 반응</div>
+      <div class="review-row">"야동 보고 배운 거 그대로 하다가 여친 식게 만든 거 1장에서 바로 찔렸습니다. 어제 4장 그대로 썼더니 진짜 정신 못 차리네요." (30대 · 연애 중)</div>
+      <div class="review-row">"크기에 집착했는데 진짜 여자의 심리는 그게 아니었네요. 썸녀에서 여친 된 지 한 달 됐습니다. 1:1 케어가 킥이었음." (20대 · 연애 중)</div>
+    </div>
+
+    <div class="urgency-bar">
+      <span>12/18(금) 일괄발송 · 지금 나가면 링크를 찾을 수 없습니다</span>
+      <span class="urgency-time" id="urgency-timer">01:30</span>
+    </div>
+
+    <div class="slide-track" id="slide-track">
+      <div class="slide-fill" id="slide-fill"></div>
+      <div class="slide-label" id="slide-label">밀어서 잠금해제 ‘즉시 확인’</div>
+      <div class="slide-thumb" id="slide-thumb">🔓</div>
+    </div>
+    <a id="latpeed-link" href="https://www.latpeed.com/products/Oqffz" target="_blank" rel="noopener noreferrer" style="display:none;">결제 이동</a>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    phase: "1단계 · 일상 습관 스캔",
+    title: "식당이나 카페에서 그 여자가 메뉴 고를 때는?",
+    hint: "잠자리와 무관해 보여도 몸이 풀리는 주도권 패턴이 여기서 드러납니다.",
+    options: [
+      { text: "\"네가 골라줘\" 하고 상대에게 결정권을 넘긴다", type: "mask" },
+      { text: "이미 먹을 걸 정해두고 1초 만에 딱 시킨다", type: "lead" },
+      { text: "\"아무거나 괜찮아\" 하고 상대 입맛에 맞춘다", type: "mask" },
+      { text: "메뉴판을 한참 보며 분위기·비주얼까지 따진다", type: "mood" }
+    ]
+  },
+  {
+    phase: "1단계 · 일상 습관 스캔",
+    title: "영화 보거나 뭔가에 초집중할 때 그 여자의 버릇은?",
+    hint: "쾌감이 올라올 때 몸이 보내는 무의식 신호와 똑같습니다.",
+    options: [
+      { text: "숨을 참거나 몸이 돌처럼 조용히 굳는다", type: "mask" },
+      { text: "가만히 못 있고 손끝·발끝을 꼼지락거린다", type: "touch" },
+      { text: "감정이 올라오면 표정이나 말로 바로 티 낸다", type: "lead" },
+      { text: "주변 소리나 온도에 예민하게 반응한다", type: "mood" }
+    ]
+  },
+  {
+    phase: "1단계 · 일상 습관 스캔",
+    title: "그 여자가 서운하거나 기분 상했을 때 푸는 방식은?",
+    hint: "침대에서 아쉬울 때 입을 열지, 속으로 삼킬지가 여기서 갈립니다.",
+    options: [
+      { text: "말 안 하고 입 꾹 닫고 혼자 속으로 삭힌다", type: "mask" },
+      { text: "이유를 조근조근 다 설명하고 납득해야 풀린다", type: "mood" },
+      { text: "장난치거나 슬쩍 기대면서 스킨십으로 푼다", type: "touch" },
+      { text: "직설적으로 뭐가 싫었는지 바로 말한다", type: "lead" }
+    ]
+  },
+  {
+    phase: "1단계 · 일상 습관 스캔",
+    title: "둘이 나란히 걸을 때 그 여자의 걸음걸이와 보폭은?",
+    hint: "리듬과 압박감 중 어느 쪽에 반응하는지 바로 나옵니다.",
+    options: [
+      { text: "내 속도에 맞추려고 종종걸음으로 따라온다", type: "mask" },
+      { text: "자기 페이스대로 성큼성큼 먼저 앞서 걷는다", type: "lead" },
+      { text: "팔짱 끼고 내 어깨·팔에 딱 붙어서 걷는다", type: "touch" },
+      { text: "발맞춰 걸으면서 주변 풍경·분위기 얘기를 한다", type: "mood" }
+    ]
+  },
+  {
+    phase: "1단계 · 일상 습관 스캔",
+    title: "카톡이나 전화에서 애정 표현하는 온도는?",
+    hint: "관계 전 예열 시간(15분 vs 직진)을 결정하는 핵심 단서입니다.",
+    options: [
+      { text: "먼저 표현 잘 안 하지만 내 연락엔 다 받아준다", type: "mask" },
+      { text: "다정한 말과 칭찬을 해줘야 텐션이 확 올라간다", type: "mood" },
+      { text: "글보다 직접 만나서 안기고 만지는 걸 좋아한다", type: "touch" },
+      { text: "원하는 게 있으면 솔직하고 과감하게 던진다", type: "lead" }
+    ]
+  },
+  {
+    phase: "1단계 · 일상 습관 스캔",
+    title: "갑자기 계획이 틀어지는 돌발 상황이 생기면?",
+    hint: "리듬을 갑자기 바꿨을 때 흥분하는지 식는지 알 수 있습니다.",
+    options: [
+      { text: "당황하지만 티 안 내고 일단 상대를 따라간다", type: "mask" },
+      { text: "머릿속이 복잡해져서 흐름이 끊기면 예민해진다", type: "mood" },
+      { text: "오히려 " + "\"그럼 이렇게 하자\"" + " 하고 분위기를 바꾼다", type: "lead" },
+      { text: "옆에서 손잡아 주거나 토닥여 주면 금방 안정된다", type: "touch" }
+    ]
+  },
+  {
+    phase: "2단계 · 속내 체크",
+    title: "솔직히 그 여자랑 있을 때 제일 아쉽게 느껴지는 순간은?",
+    hint: "내 문제가 아니라, 이 여자 성향 때문에 유독 막히는 지점을 고르세요.",
+    options: [
+      { text: "시작 전 분위기 잡고 몸을 풀게 만드는 과정", key: "foreplay" },
+      { text: "한창 올라올 때 호흡·속도 리듬 맞추는 타이밍", key: "rhythm" },
+      { text: "진짜 느끼고 있는 건지 속마음 감이 안 올 때", key: "reaction" },
+      { text: "끝난 뒤 여운이나 다음 날까지 이어지는 여운", key: "after" }
+    ]
+  },
+  {
+    phase: "2단계 · 속내 체크",
+    title: "오늘 밤, 그 여자 입에서 꼭 듣고 싶은 한 마디는?",
+    hint: "목표에 따라 오늘 바로 써야 할 챕터 순서가 달라집니다.",
+    options: [
+      { text: "\"오늘 진짜 미쳤어, 어떻게 이렇게 잘 알아?\"", key: "crazy" },
+      { text: "\"오빠 아니면 이제 다른 남자는 재미없어\"", key: "only" },
+      { text: "\"잠깐만, 한 번만 더 하자\"", key: "again" },
+      { text: "\"아까 그게 자꾸 생각나서 일에 집중 안 돼\"", key: "miss" }
+    ]
+  },
+  {
+    phase: "3단계 · 결과 생성 직전 (1/2)",
+    title: "정확한 연령별 체력·리듬 매칭을 위해, 나의 연령대는?",
+    hint: "거의 다 왔어요! 딱 2개만 고르면 바로 공략법이 열립니다.",
+    options: [
+      { text: "20대", val: "20대" },
+      { text: "30대", val: "30대" },
+      { text: "40대", val: "40대" },
+      { text: "50대 이상", val: "50대 이상" }
+    ]
+  },
+  {
+    phase: "3단계 · 결과 생성 직전 (2/2)",
+    title: "마지막! 현재 그 여자와의 관계는?",
+    hint: "누르는 즉시 여성 2,522명 데이터와 대조한 공략 결과가 나옵니다.",
+    options: [
+      { text: "싱글 · 썸 타는 중", val: "싱글/썸" },
+      { text: "연애 중", val: "연애 중" },
+      { text: "기혼", val: "기혼" }
+    ]
+  }
+];
+
+const TYPES = {
+  mask: {
+    name: "눈치 보는 가짜 반응형",
+    fact: "오빠 기분 상할까 봐 아쉬워도 소리부터 맞춰줄 확률이 높아요. 이 타입이 진짜 느낄 땐 오히려 소리가 줄고 '특정 부위'에 힘이 들어갑니다. 연기 멈추게 만드는 첫 신호부터 바꾸셔야 해요.",
+    quote: "실제 여성 응답: \"딱 올라오고 있었는데 갑자기 빨라져서 식었어요. 말하기 미안해서 그냥 좋았던 척했어요.\"",
+    priority: 1
+  },
+  mood: {
+    name: "겉과 속이 다른 철벽 계산형",
+    fact: "여성 응답 78%가 '남자가 급하게 들어올 때 속으로 한숨 쉬며 시간만 잰다'고 답한 타입이에요. 이 여자가 먼저 허리 감고 매달리게 만드는 건 힘이나 체력이 아니라, 넣기 직전 '딱 한 번의 정지 타이밍'입니다.",
+    quote: "실제 여성 응답: \"힘으로 몰아붙일 때보다, 멈추고 숨 고르게 해줄 때 제일 미칠 것 같았어요.\"",
+    priority: 2
+  },
+  lead: {
+    name: "주도권·자존심 승부형",
+    fact: "어설픈 기술엔 속으로 바로 식어버리는 타입이에요. 전남친 싹 잊게 만드는 건 크기나 빠른 속도가 아니라, 본게임 들어가기 전 주도권을 뺏어오는 '이 루틴' 하나입니다.",
+    quote: "실제 여성 응답: \"체격 좋은 전남친보다, 내 반응 보고 템포 조절하던 사람이 3년 지나도 기억나요.\"",
+    priority: 3
+  },
+  touch: {
+    name: "감각 예민·체온 과몰입형",
+    fact: "삽입 자체보다 손끝 압력과 온도 변화에 배로 반응하는 타입이에요. 시작 전 '이 3곳'만 정해진 순서대로 짚어도 이미 몸이 먼저 풀려서 알아서 따라옵니다.",
+    quote: "실제 여성 응답: \"삽입보다 손이랑 입으로 천천히 풀릴 때 이미 다 가버릴 것 같았어요.\"",
+    priority: 4
+  }
+};
+
+const TOC = [
+  { pre: "0. 남자 90%는 모르는 크기에 집착하면 안되는 진짜 이유", blur: "", post: "" },
+  { pre: "1. 야동으로 배운 남자들의 여자 짜게 식게하는 ", blur: "치명적인 실수 5가지", post: "" },
+  { pre: "2. 콧대 높고 예쁜 여자도 침대에서 울부 짖게 만드는 ", blur: "3초 치트키", post: "" },
+  { pre: "3. 운동선수 전남친 싹 잊고 \"오빠랑 맨날 하고 싶어\" 매달리게 하는 ", blur: "완급 공식", post: "" },
+  { pre: "4. 실제 여자들이 환장하는 애무와 체위 19가지 (여성 빅데이터)", blur: "", post: "" },
+  { pre: "5. 3년 지나도 잊혀지지 않는 남자의 ", blur: "결정적 침대 매너", post: " 특징" },
+  { pre: "6. 침대에서 여자 쉽게 길들이는 법", blur: "", post: "" },
+  { pre: "특별) 1:1 시크릿 케어 (~", blur: "", post: "", dynamicDate: true }
+];
+
+let step = 0;
+let answers = [];
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+  step = 0;
+  answers = [];
+  renderQuestion();
+  showScreen('s-quiz');
+}
+
+function restartQuiz() {
+  startQuiz();
+}
+
+function prevStep() {
+  if (step === 0) {
+    showScreen('s-intro');
+    return;
+  }
+  step--;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[step];
+  document.getElementById('step-count').textContent = `${step + 1} / ${QUESTIONS.length}`;
+  document.getElementById('q-phase').textContent = q.phase;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-hint').textContent = q.hint;
+
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'prog-bar' + (i <= step ? ' on' : '');
+    prog.appendChild(bar);
+  }
+
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (answers[step] === idx ? ' selected' : '');
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(idx);
+    opts.appendChild(btn);
+  });
+}
+
+function selectOption(idx) {
+  answers[step] = idx;
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach((b, i) => b.classList.toggle('selected', i === idx));
+
+  setTimeout(() => {
+    if (step < QUESTIONS.length - 1) {
+      step++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }, 170);
+}
+
+let timerInterval = null;
+function startUrgencyTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  let sec = 90;
+  const el = document.getElementById('urgency-timer');
+  const tick = () => {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    el.textContent = `${m}:${s}`;
+    if (sec > 0) sec--;
+  };
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function initSlider() {
+  const track = document.getElementById('slide-track');
+  const thumb = document.getElementById('slide-thumb');
+  const fill = document.getElementById('slide-fill');
+  let dragging = false;
+  let startX = 0;
+  let currentX = 0;
+  let maxSlide = 0;
+
+  function setPos(px) {
+    currentX = Math.max(0, Math.min(px, maxSlide));
+    thumb.style.transform = `translateX(${currentX}px)`;
+    fill.style.width = `${currentX + 56}px`;
+  }
+
+  function onStart(e) {
+    dragging = true;
+    maxSlide = track.clientWidth - thumb.offsetWidth - 10;
+    startX = (e.touches ? e.touches[0].clientX : e.clientX) - currentX;
+    thumb.style.transition = 'none';
+    fill.style.transition = 'none';
+  }
+
+  function onMove(e) {
+    if (!dragging) return;
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - startX;
+    setPos(x);
+  }
+
+  function onEnd() {
+    if (!dragging) return;
+    dragging = false;
+    thumb.style.transition = 'transform 0.22s ease';
+    fill.style.transition = 'width 0.22s ease';
+    if (currentX >= maxSlide * 0.78) {
+      setPos(maxSlide);
+      setTimeout(() => {
+        const link = document.getElementById('latpeed-link');
+        if (link) link.click();
+        setTimeout(() => setPos(0), 300);
+      }, 150);
+    } else {
+      setPos(0);
+    }
+  }
+
+  thumb.addEventListener('mousedown', onStart);
+  thumb.addEventListener('touchstart', onStart, { passive: true });
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('touchmove', onMove, { passive: true });
+  window.addEventListener('mouseup', onEnd);
+  window.addEventListener('touchend', onEnd);
+}
+
+initSlider();
+
+function finishQuiz() {
+  showScreen('s-loading');
+  setTimeout(() => {
+    buildResult();
+    saveSubmission();
+    startUrgencyTimer();
+    showScreen('s-result');
+  }, 1250);
+}
+
+function getDominantType() {
+  const score = { mask: 0, mood: 0, lead: 0, touch: 0 };
+  for (let i = 0; i < 6; i++) {
+    const opt = QUESTIONS[i].options[answers[i] ?? 0];
+    if (opt && opt.type) score[opt.type]++;
+  }
+  return Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+}
+
+function buildResult() {
+  const tKey = getDominantType();
+  const info = TYPES[tKey];
+
+  const worryOpt = QUESTIONS[6].options[answers[6] ?? 0];
+  const ageOpt = QUESTIONS[8].options[answers[8] ?? 0];
+  const relOpt = QUESTIONS[9].options[answers[9] ?? 0];
+
+  document.getElementById('res-meta').textContent = `${ageOpt.val} · ${relOpt.val} 맞춤 스캔 결과`;
+  document.getElementById('res-type').textContent = info.name;
+  document.getElementById('res-worry-label').textContent = `고르신 고민: '${worryOpt.text}'`;
+  document.getElementById('res-fact').textContent = info.fact;
+  document.getElementById('res-quote').textContent = info.quote;
+
+  const now = new Date();
+  const todayLabel = `${now.getMonth() + 1}/${now.getDate()} 마감)`;
+
+  const tocEl = document.getElementById('toc-list');
+  tocEl.innerHTML = '';
+  TOC.forEach((item, idx) => {
+    const div = document.createElement('div');
+    const isHit = idx === info.priority;
+    div.className = 'toc-item' + (isHit ? ' highlight' : '');
+    const tag = document.createElement('span');
+    tag.className = 'toc-tag';
+    if (item.dynamicDate) {
+      tag.textContent = '혜택';
+      tag.style.background = '#e11d48';
+      tag.style.color = '#fff';
+    } else {
+      tag.textContent = isHit ? '1순위 추천' : '잠금';
+    }
+    const txt = document.createElement('span');
+    txt.appendChild(document.createTextNode(item.dynamicDate ? item.pre + todayLabel : item.pre));
+    if (item.blur) {
+      const b = document.createElement('span');
+      b.className = 'blur-word';
+      b.textContent = item.blur;
+      txt.appendChild(b);
+    }
+    if (item.post) {
+      txt.appendChild(document.createTextNode(item.post));
+    }
+    div.appendChild(tag);
+    div.appendChild(txt);
+    tocEl.appendChild(div);
+  });
+}
+
+function saveSubmission() {
+  try {
+    const raw = localStorage.getItem('bed_playbook_logs');
+    const logs = raw ? JSON.parse(raw) : [];
+    logs.unshift({
+      at: new Date().toLocaleString('ko-KR'),
+      age: QUESTIONS[8].options[answers[8] ?? 0].val,
+      rel: QUESTIONS[9].options[answers[9] ?? 0].val,
+      worry: QUESTIONS[6].options[answers[6] ?? 0].text,
+      wish: QUESTIONS[7].options[answers[7] ?? 0].text,
+      type: TYPES[getDominantType()].name
+    });
+    localStorage.setItem('bed_playbook_logs', JSON.stringify(logs.slice(0, 50)));
+    const cntEl = document.getElementById('data-cnt');
+    if (cntEl) cntEl.textContent = logs.length;
+  } catch (e) {}
+}
+</script>
+</body>
+</html>
