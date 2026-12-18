@@ -4,7 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>여자가 몰래 푸는 남자 90%는 모르는 여자 침대 공략법</title>
+<link rel="preload" href="fonts/neodgm-pro.woff" as="font" type="font/woff" crossorigin>
 <style>
+  /* Neo둥근모 Pro (NeoDunggeunmo Pro, SIL OFL 1.1) — 게임 그래픽 도트 폰트. 같은 폴더 fonts/neodgm-pro.woff 에서 읽는다(라이선스 원문: fonts/OFL.txt). */
+  @font-face {
+    font-family: "NeoDunggeunmo Pro";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/neodgm-pro.woff") format("woff");
+  }
   :root {
     --bg: #09090b;
     --surface: #111114;
@@ -26,9 +35,17 @@
   html, body {
     background: var(--bg);
     color: var(--text);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    /* 제목·본문 모두 Neo둥근모 Pro 하나로. 폰트 로드 전·희귀 글자만 아래 폴백(Pretendard → 시스템 산세리프)으로 읽힌다. */
+    font-family: "NeoDunggeunmo Pro", NeoDunggeunmo, Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    /* 도트 폰트는 굵기가 하나뿐이라 가짜 볼드를 막아야 획이 뭉개지지 않는다 */
+    font-synthesis: none;
+    letter-spacing: 0;
     min-height: 100dvh;
     overflow-x: hidden;
+  }
+  button, input, textarea, select {
+    font-family: inherit;
+    letter-spacing: inherit;
   }
   .wrap {
     max-width: 440px;
@@ -983,6 +1000,20 @@ function getDominantType() {
   return tied[seed % tied.length];
 }
 
+// 1:1 시크릿 케어 마감일은 기기 시간대와 무관하게 한국 시간(Asia/Seoul, UTC+9) 기준 '오늘'로 매일 갱신된다.
+function getSeoulTodayLabel() {
+  const now = new Date();
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric' }).formatToParts(now);
+    const month = Number((parts.find(p => p.type === 'month') || {}).value);
+    const day = Number((parts.find(p => p.type === 'day') || {}).value);
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) return `${month}/${day} 마감)`;
+  } catch (e) {}
+  // Intl 시간대 미지원 환경 폴백: UTC+9 고정 오프셋
+  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return `${kst.getUTCMonth() + 1}/${kst.getUTCDate()} 마감)`;
+}
+
 function buildResult() {
   const tKey = getDominantType();
   const info = TYPES[tKey];
@@ -997,8 +1028,7 @@ function buildResult() {
   document.getElementById('res-fact').textContent = info.fact;
   document.getElementById('res-quote').textContent = info.quote;
 
-  const now = new Date();
-  const todayLabel = `${now.getMonth() + 1}/${now.getDate()} 마감)`;
+  const todayLabel = getSeoulTodayLabel();
 
   const tocEl = document.getElementById('toc-list');
   tocEl.innerHTML = '';
