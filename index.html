@@ -40,6 +40,9 @@
     /* 도트 폰트는 굵기가 하나뿐이라 가짜 볼드를 막아야 획이 뭉개지지 않는다 */
     font-synthesis: none;
     letter-spacing: 0;
+    /* 한글은 단어 중간에서 줄이 끊기지 않게(띄어쓰기 기준 줄바꿈), 한 단어가 한 줄보다 길 때만 강제로 끊는다 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
     min-height: 100dvh;
     overflow-x: hidden;
   }
@@ -87,7 +90,8 @@
     margin-bottom: 6px;
   }
   .hero-title {
-    font-size: 29px;
+    /* 360px 화면에서도 '여자가 답답해서 몰래 푸는' 한 줄 유지 (기존 29px 고정 시 '는'만 다음 줄로 떨어짐) */
+    font-size: clamp(23px, 7.5vw, 29px);
     font-weight: 800;
     line-height: 1.28;
     letter-spacing: -0.03em;
@@ -332,6 +336,8 @@
   }
   .toc-head span {
     color: var(--accent-soft);
+    /* '밤에 여자 길들이는 법'이 '법' 한 글자만 다음 줄로 떨어지지 않게 한 덩어리로 유지 */
+    white-space: nowrap;
   }
   .toc-item {
     display: flex;
